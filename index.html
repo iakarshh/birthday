@@ -1342,5 +1342,14 @@ $("#openMemoryBtn").addEventListener("click",()=>{
   });
 })();
 </script>
+<script>
+wishToLine=w=>w.text;
+parseWishes=text=>text.split("\n").map(t=>t.trim()).filter(Boolean)
+  .map(t=>({ico:"💗",title:"Reason",text:t.split("|").pop().trim()}));
+$("#cWishes").closest(".field").querySelector("label").textContent="Balloon cards (one card per line)";
+
+// removes a repeated envelope hint in downloaded files
+$$("#tapHint").slice(0,-1).forEach(e=>e.remove());
+</script>
 </body>
 </html>
