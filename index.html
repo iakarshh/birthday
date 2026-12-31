@@ -1351,5 +1351,24 @@ $("#cWishes").closest(".field").querySelector("label").textContent="Balloon card
 // removes a repeated envelope hint in downloaded files
 $$("#tapHint").slice(0,-1).forEach(e=>e.remove());
 </script>
+<style>
+#memoryStage{min-height:46vh!important;justify-content:center;}
+#memoryStage:empty::before{content:"📸💝";font-size:64px;animation:cuteBob 1.8s ease-in-out infinite;}
+#openMemoryBtn{display:flex!important;margin:14px auto 0!important;animation:cuteWiggle 1.8s ease-in-out infinite;}
+@keyframes cuteBob{50%{transform:translateY(-14px) rotate(8deg);}}
+@keyframes cuteWiggle{
+  0%,60%,100%{transform:rotate(0) scale(1);}
+  70%{transform:rotate(-5deg) scale(1.08);}
+  80%{transform:rotate(5deg) scale(1.08);}
+  90%{transform:rotate(-3deg) scale(1.04);}
+}
+</style>
+
+<script>
+(()=>{
+  const nav=document.querySelector("#jp4 > .mt");
+  nav.before(document.getElementById("memoryStage"), document.getElementById("openMemoryBtn"));
+})();
+</script>
 </body>
 </html>
