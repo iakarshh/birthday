@@ -1109,5 +1109,101 @@ spawnAmbient();
 splitLetter();
 renderDots();
 </script>
+  <style>
+@media (max-width:600px){
+  .screen{padding:70px 14px 30px;min-height:100dvh;}
+  .field input,.field textarea{font-size:16px!important;}
+  .journey-page .mt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .journey-page .mt .btn{margin:0!important;padding:13px 22px;}
+  .paper-card{padding:22px 18px;}
+  #screen-lock .balloons{display:none;}
+  .key{height:58px;}
+}
+.surprise-overlay{overflow-y:auto;}
+#thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:8px;}
+#thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;}
+#thumbs input{width:100%;font-size:16px;}
+#thumbs button{width:100%;border:0;background:none;color:#c0486c;padding:6px;}
+</style>
+<script>
+(()=>{
+const exported=document.body.dataset.exported==="1";
+const refresh=()=>{SECRET=birthdayToCode(CONFIG.birthday);splitLetter();};
+if(exported){CONFIG=JSON.parse(JSON.stringify(DEFAULTS));refresh();}
+
+/* open a shared link */
+if(location.hash.startsWith("#s=")){
+  try{
+    const bytes=Uint8Array.from(atob(location.hash.slice(3)),c=>c.charCodeAt(0));
+    Object.assign(CONFIG,JSON.parse(new TextDecoder().decode(bytes),
+      (k,v)=>typeof v==="string"?v.replace(/[<>]/g,""):v));
+    refresh(); enableRecipientMode();
+  }catch(e){alert("This link is incomplete. Ask for it again.");}
+}
+
+/* fixes: new letter shows, music button, save warning */
+const oldShow=showScreen;
+showScreen=id=>{oldShow(id);
+  if(id==="screen-lock"||id==="screen-create")$("#musicBtn").style.display="none";};
+saveConfig=()=>{splitLetter();
+  try{localStorage.setItem("bday-surprise-config",JSON.stringify(CONFIG));}
+  catch(e){alert("Too large to save on this phone. Download the file now, or use a smaller music file.");}};
+
+/* up to 10 photos with captions */
+const old=$("#cPhotos"), input=old.cloneNode();
+old.replaceWith(input);
+let box=$("#thumbs");
+if(!box){box=document.createElement("div");box.id="thumbs";$("#cPhotoCount").after(box);}
+function draw(){
+  box.innerHTML="";
+  pendingPhotos.forEach((p,i)=>{
+    const d=document.createElement("div"),img=new Image(),cap=document.createElement("input"),x=document.createElement("button");
+    img.src=p.img; cap.value=p.caption; cap.oninput=()=>p.caption=cap.value.replace(/[<>]/g,"");
+    x.type="button"; x.textContent="Remove"; x.onclick=()=>{pendingPhotos.splice(i,1);draw();};
+    d.append(img,cap,x); box.append(d);
+  });
+  $("#cPhotoCount").textContent=pendingPhotos.length+" of 10 photos";
+}
+input.addEventListener("change",async()=>{
+  for(const f of [...input.files]){
+    if(pendingPhotos.length>=10){alert("Maximum 10 photos.");break;}
+    try{
+      const im=await createImageBitmap(f), k=Math.min(1,800/Math.max(im.width,im.height));
+      const c=document.createElement("canvas"); c.width=im.width*k; c.height=im.height*k;
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      pendingPhotos.push({img:c.toDataURL("image/jpeg",.7),caption:"A memory we share 🤍"});
+    }catch(e){alert("Couldn't read "+f.name+". Try a JPG or PNG.");}
+  }
+  input.value=""; draw();
+});
+$("#createLink").addEventListener("click",()=>{
+  pendingPhotos=CONFIG.memories.filter(m=>m.img).map(m=>({...m}));draw();});
+document.addEventListener("click",e=>{
+  if(e.target.closest("#createSave")) CONFIG.memories=pendingPhotos.slice();
+  if(e.target.closest("#downloadBtn")){
+    box.innerHTML=""; const o=$("#shareOverlay");
+    o.classList.remove("show"); setTimeout(()=>o.classList.add("show"));
+  }
+},true);
+
+/* one-tap share link */
+const oldBtn=$("#copyLinkBtn"), btn=oldBtn.cloneNode(true);
+oldBtn.replaceWith(btn); btn.textContent="💌 Share link";
+btn.onclick=async()=>{
+  const base=($("#shareBase").value.trim()||location.href).split(/[?#]/)[0];
+  if(!base.startsWith("http")){alert("Put the page online first, then paste its address above.");return;}
+  const data={...CONFIG,memories:[],musicUrl:""};
+  let s=""; new TextEncoder().encode(JSON.stringify(data)).forEach(b=>s+=String.fromCharCode(b));
+  const url=base+"#s="+btoa(s);
+  try{
+    if(navigator.share) await navigator.share({title:"A surprise for you",url});
+    else{await navigator.clipboard.writeText(url);alert("Link copied!");}
+  }catch(e){if(e.name!=="AbortError")prompt("Copy this link:",url);}
+};
+const oldPanel=showSharePanel;
+showSharePanel=()=>{oldPanel();
+  $("#shareNote").textContent="The link carries your names and messages, but not photos or music. To include those, tap Download and send the file.";};
+})();
+</script>
 </body>
 </html>
