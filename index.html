@@ -1205,5 +1205,38 @@ showSharePanel=()=>{oldPanel();
   $("#shareNote").textContent="The link carries your names and messages, but not photos or music. To include those, tap Download and send the file.";};
 })();
 </script>
+  <style>
+@media (max-width:600px){
+  body{overflow-x:hidden;}
+  .screen{align-items:safe center;padding:72px 14px calc(30px + env(safe-area-inset-bottom));}
+  .music-btn{top:12px;left:12px;padding:9px 12px;}
+
+  /* lock screen fits small phones */
+  .bear{font-size:60px;}
+  .lock-title{font-size:2rem;}
+  .lock-sub{margin-bottom:14px;}
+  .keypad{gap:10px;max-width:280px;}
+  .hint{margin-top:14px;}
+  .link-row{margin-top:16px;}
+  .create-link{padding:10px;font-size:.95rem;}
+
+  /* full-width, easy-to-tap buttons */
+  .form-row .btn,.share-btns .btn,.journey-page .mt .btn{width:100%;}
+  .journey-page .mt{flex-direction:column-reverse;align-items:stretch;}
+
+  /* card, cake, wheel */
+  .premium-card{width:min(300px,92vw);padding:28px 18px;}
+  .lifafa{width:min(290px,88vw);}
+  .candles{gap:28px;top:-42px;}
+  .candle{width:20px;height:42px;}
+  .wheel-box{margin-top:20px;}
+  .section-title{font-size:1.8rem;}
+}
+@media (max-height:700px) and (max-width:600px){
+  .key{height:50px;}
+  .bear{font-size:46px;}
+  .bunting{display:none;}
+}
+</style>
 </body>
 </html>
