@@ -1451,5 +1451,29 @@ $$("#tapHint").slice(0,-1).forEach(e=>e.remove());
   };
 })();
 </script>
+<style>
+#screen-final .balloons{opacity:.6;}
+#bigWish{font:800 clamp(2.6rem,13vw,4.2rem)/1.1 var(--body);color:#e25585;margin-bottom:14px;animation:wishPop 1.2s ease infinite alternate;}
+@keyframes wishPop{to{transform:scale(1.06);}}
+#endGif{width:min(280px,80vw);aspect-ratio:1;border:0;display:block;margin:0 auto 14px;pointer-events:none;}
+#screen-final .big{font-size:1.4rem!important;}
+</style>
+
+<script>
+$("#sorContinue").addEventListener("click",()=>{
+  const wrap=$("#screen-final .wrap");
+  if(!$("#bigWish")){
+    const wish=document.createElement("h1");
+    wish.id="bigWish";
+    const gif=document.createElement("iframe");
+    gif.id="endGif";
+    gif.title="Cute GIF";
+    gif.src="https://tenor.com/embed/20015619";
+    wrap.prepend(wish,gif);
+  }
+  $("#bigWish").textContent="Happy Birthday "+CONFIG.herName+"! 🥳";
+  setTimeout(()=>confettiBurst(120),600);
+});
+</script>
 </body>
 </html>
