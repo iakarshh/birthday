@@ -1246,5 +1246,38 @@ showSharePanel=()=>{oldPanel();
 .wheel-box,.memory-polaroid,.cake,.envelope{margin-left:auto;margin-right:auto;}
 #wishes,.paper-card,.reveal-box{width:100%;margin-left:auto;margin-right:auto;}
 </style>
+<style>
+#jp5{background:#220f2b;border-radius:24px;padding:24px 14px;}
+#jp5 .section-title{color:#fff;}
+#jp5 .btn.ghost{background:#fff;}
+#wishes{display:flex;flex-direction:column;gap:14px;}
+.reason{width:100%;border:1px solid #a8467f;border-radius:18px;padding:18px;background:#351a3d;color:#fff;font:600 1rem/1.6 var(--body);text-align:left;box-shadow:0 0 22px rgba(233,100,170,.3);cursor:pointer;}
+.reason small{display:block;color:#ffc56e;font-weight:800;margin-bottom:6px;}
+.reason.closed{text-align:center;}
+</style>
+
+<script>
+renderWishes=()=>{
+  $("#jp5 .eyebrow").style.display="none";
+  $("#jp5 .section-title").textContent="Pop the balloons 🎈";
+  const box=$("#wishes");
+  box.innerHTML="";
+  CONFIG.wishes.forEach((w,i)=>{
+    const card=document.createElement("button");
+    card.className="reason closed";
+    card.textContent="🎈 Tap to pop";
+    card.onclick=()=>{
+      if(!card.classList.contains("closed")) return;
+      card.classList.remove("closed");
+      card.textContent="";
+      const label=document.createElement("small");
+      label.textContent="Reason no. "+(i+1)+" 💗";
+      card.append(label,w.text);
+      confettiBurst(15);
+    };
+    box.append(card);
+  });
+};
+</script>
 </body>
 </html>
