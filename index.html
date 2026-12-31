@@ -1307,5 +1307,40 @@ $("#openMemoryBtn").addEventListener("click",()=>{
   }
 });
 </script>
+<style>
+.premium-card:not(.show){opacity:0;pointer-events:none;}
+#lifafa{cursor:pointer;}
+#tapHint{position:absolute;bottom:52%;width:100%;text-align:center;font-weight:800;color:var(--pink-deep);}
+</style>
+
+<script>
+(()=>{
+  const old=$("#openSurpriseBtn"), btn=old.cloneNode(true);
+  old.replaceWith(btn);
+
+  const hint=document.createElement("p");
+  hint.id="tapHint";
+  hint.textContent="Tap the envelope to open 💌";
+  $(".card-scene").append(hint);
+
+  btn.addEventListener("click",()=>{
+    showScreen("screen-card");
+    $("#flap").classList.remove("open");
+    $("#premiumCard").classList.remove("show");
+    $("#cardName").textContent=CONFIG.herName;
+    hint.style.display="block";
+  });
+
+  $("#lifafa").addEventListener("click",()=>{
+    if($("#flap").classList.contains("open")) return;
+    hint.style.display="none";
+    $("#flap").classList.add("open");
+    setTimeout(()=>{
+      $("#premiumCard").classList.add("show");
+      confettiBurst(30);
+    },500);
+  });
+})();
+</script>
 </body>
 </html>
